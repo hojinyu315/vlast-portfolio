@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>유호진 포트폴리오</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Montserrat:wght@600;700;800;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #ffffff;
+      --dark: #eeeeee;
+      --gray-mid: #aaaaaa;
+      --gray: #777777;
+      --gray-light: #090909;
+      --border: #1f1f1f;
+      --white: #000000;
+      --accent: #C93565;        /* VLAST logo pink */
+      --accent-deep: #E0447A;   /* brighter pink for strokes on dark bg */
+      --accent-ink: #ffffff;    /* text on pink */
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #000000;
+      border-bottom: 1px solid #1f1f1f;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+    }
+
+    nav .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--dark);
+      text-decoration: none;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    nav .logo::after {
+      content: '';
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    nav ul { list-style: none; display: flex; gap: 4px; }
+
+    nav ul a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      background: transparent;
+      border: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    nav ul a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 3px;
+      background: var(--accent);
+      transition: width 0.2s;
+    }
+
+    nav ul a:hover { color: #ffffff; }
+    nav ul a.active { color: #ffffff; }
+    nav ul a.active::after { width: 0; }
+
+    /* ── LEFT SIDEBAR ── */
+    .left-sidebar {
+      position: fixed;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .left-sidebar a,
+    .left-sidebar-icon {
+      color: var(--gray);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .left-sidebar a:hover { opacity: 1; }
+    .left-sidebar svg { width: 18px; height: 18px; fill: none; stroke: var(--dark); stroke-width: 1.5; }
+    .sidebar-item-light { color: #ffffff !important; }
+    .sidebar-item-light svg { stroke: #ffffff !important; }
+    .sidebar-item-light svg polygon { fill: #ffffff !important; }
+    .sidebar-item-light svg circle[fill] { fill: #ffffff !important; }
+    .left-sidebar svg polygon { fill: var(--dark); }
+    .left-sidebar svg circle[fill] { fill: var(--dark); }
+    .sidebar-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gray);
+      text-transform: uppercase;
+      writing-mode: vertical-rl;
+      margin-top: 8px;
+      opacity: 0.35;
+    }
+    @media (max-width: 768px) { .left-sidebar { display: none; } }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      align-items: flex-start;
+      padding: 68px 60px 80px;
+      border-bottom: 1px solid var(--border);
+      background: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent,
+        transparent calc(52px - 1px),
+        rgba(255, 255, 255, 0.035) calc(52px - 1px),
+        rgba(255, 255, 255, 0.035) 52px
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      width: 148px;
+      height: 185px;
+      border-radius: 0;
+      object-fit: cover;
+      object-position: center top;
+      border: 2px solid var(--dark);
+      flex-shrink: 0;
+      order: 2;
+      align-self: flex-end;
+    }
+
+    .hero-text { flex: 0 0 705px; max-width: 705px; min-width: 0; order: 1; }
+
+    .hero-logo {
+      height: 28px;
+      width: auto;
+      display: block;
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: clamp(18px, 2.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.45;
+      letter-spacing: -1.5px;
+      margin-bottom: 32px;
+      color: var(--dark);
+      word-break: keep-all;
+    }
+
+    .hero-divider {
+      width: 48px;
+      height: 5px;
+      background: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero-checks { list-style: none; }
+
+    .hero-checks li {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .hero-checks li:last-child { margin-bottom: 0; }
+
+    .hero-checks li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* ── METRICS ── */
+    .metrics { background: #0d0d0d; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    .metrics-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .metric-item {
+      background: transparent;
+      padding: 28px 24px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      transition: background 0.2s;
+    }
+
+    .metric-item:first-child { border-left: none; }
+    .metric-item:hover { background: rgba(255,255,255,0.04); }
+
+    .metric-num {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric-label { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 100px 60px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 52px;
+      letter-spacing: 1px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 56px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid var(--accent);
+      text-transform: uppercase;
+    }
+
+    /* ── PHILOSOPHY ── */
+    #philosophy { background: var(--white); border-bottom: 1px solid var(--border); }
+
+    .philosophy-headline {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: clamp(16px, 1.6vw, 22px);
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+      margin-bottom: 48px;
+      word-break: keep-all;
+    }
+
+    .philosophy-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+
+    .philosophy-card {
+      padding: 32px 28px;
+      background: #eeeeee;
+      transition: background 0.2s;
+    }
+
+    .philosophy-card:hover { background: #fafafa; }
+
+    .philosophy-quote {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.5;
+      word-break: keep-all;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      margin-bottom: 16px;
+      min-height: 110px;
+    }
+
+    .philosophy-quote::before {
+      content: '"';
+      display: block;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .philosophy-body {
+      font-size: 12.5px;
+      color: rgba(0, 0, 0, 0.65);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* ── CAREER ── */
+    #career { background: #0a0a0a; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    #career .section-label { color: rgba(255,255,255,0.35); }
+    #career .section-title { color: #ffffff; border-bottom-color: var(--accent); }
+
+    .timeline { position: relative; padding-left: 100px; }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      top: 6px;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.18);
+    }
+
+    .timeline-item { position: relative; padding-bottom: 52px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-year {
+      position: absolute;
+      left: -100px;
+      top: 0;
+      width: 64px;
+      text-align: right;
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: -0.3px;
+    }
+
+    .timeline-item.timeline-active .timeline-year { color: #ffffff; font-size: 18px; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -19.4px;
+      top: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item.timeline-active .timeline-dot {
+      background: #C93565;
+      width: 11px;
+      height: 11px;
+      left: -19px;
+      top: 4px;
+      border: none;
+      box-shadow: 0 0 0 4px rgba(201,53,101,0.20);
+    }
+
+    .career-period { font-size: 12px; color: rgba(255,255,255,0.38); letter-spacing: 0.3px; margin-bottom: 10px; }
+    .career-body { display: grid; grid-template-columns: 200px 1fr; gap: 0 48px; }
+    .career-company { font-weight: 700; font-size: 15px; color: #ffffff; padding-top: 2px; }
+    .career-role { font-size: 15px; color: #ffffff; font-weight: 700; margin-bottom: 14px; }
+    .career-bullets { list-style: none; }
+
+    .career-bullets li {
+      font-size: 14px;
+      color: rgba(255,255,255,0.72);
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    .career-bullets li strong { color: #ffffff; font-weight: 700; }
+
+    .career-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); border-bottom: 1px solid var(--border); }
+
+    .project-group { margin-bottom: 64px; }
+    .project-group:last-child { margin-bottom: 0; }
+
+    .project-releases-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+    }
+
+    .project-releases-title {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--dark);
+    }
+
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .project-card { background: transparent; border: none; cursor: pointer; }
+    .project-card:hover .project-card-title { color: var(--black); }
+
+    .card-thumb-wrap {
+      position: relative;
+      border-radius: 0;
+      overflow: hidden;
+      transition: transform 0.25s;
+      aspect-ratio: 16/9;
+      background: var(--gray-light);
+    }
+
+    .project-card-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.5) grayscale(15%);
+      transition: filter 0.25s, transform 0.25s;
+    }
+
+    .project-card:hover .card-thumb-wrap { transform: translateY(-2px); }
+    .project-card:hover .project-card-thumb { filter: brightness(1) grayscale(0%); }
+
+    .project-card-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0;
+      gap: 8px;
+    }
+
+    .card-body-text { flex: 1; min-width: 0; }
+
+    .project-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.4;
+      word-break: keep-all;
+      transition: color 0.2s;
+    }
+
+    .project-card-period { font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+    .card-heart {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--gray);
+      flex-shrink: 0;
+    }
+
+    .card-heart svg { fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .card-heart:hover svg { fill: var(--dark); stroke: var(--dark); }
+
+    /* ── ACTIVITIES ── */
+    #activities { background: var(--gray-light); border-bottom: 1px solid var(--border); }
+
+    .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .activity-card {
+      background: rgba(255,255,255,0.05);
+      padding: 26px 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .activity-period { font-size: 11px; color: var(--gray); margin-bottom: 8px; letter-spacing: 0.3px; }
+
+    .activity-name {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .activity-bullets { list-style: none; }
+
+    .activity-bullets li {
+      font-size: 13px;
+      color: var(--gray-mid);
+      margin-bottom: 6px;
+      line-height: 1.65;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .activity-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--dark);
+      font-size: 11px;
+    }
+
+    .activity-award {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-ink);
+      background: var(--accent);
+      padding: 3px 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0d0d0d;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 90;
+    }
+
+    .footer-contact {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      padding: 20px 60px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .footer-contact:hover { background: rgba(255,255,255,0.06); }
+
+    .footer-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .footer-divider { width: 1px; height: 40px; background: rgba(255,255,255,0.3); }
+
+    .footer-cta { display: flex; flex-direction: column; gap: 4px; }
+    .footer-cta-label { font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+    .footer-email { font-size: 14px; font-weight: 700; color: #ffffff; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.65);
+      z-index: 200;
+      overflow-y: auto;
+      padding: 60px 20px;
+    }
+
+    .modal-overlay.open { display: flex; justify-content: center; }
+
+    .modal {
+      background: var(--white);
+      border-top: 5px solid var(--accent);
+      border-radius: 0;
+      max-width: 780px;
+      width: 100%;
+      padding: 48px;
+      position: relative;
+      align-self: flex-start;
+      box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--gray);
+      font-size: 24px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--dark); }
+
+    .modal-tag {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .modal-title {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      color: var(--dark);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .modal-period { font-size: 12px; color: var(--gray); margin-bottom: 32px; }
+
+    .modal-summary {
+      font-size: 14px;
+      color: var(--gray-mid);
+      background: var(--gray-light);
+      border-left: 4px solid var(--accent-deep);
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .modal-section-title {
+      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 12px;
+      margin-top: 28px;
+      font-weight: 700;
+    }
+
+    .modal-list { list-style: none; }
+
+    .modal-list li {
+      font-size: 14px;
+      color: var(--gray-mid);
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.7;
+    }
+
+    .modal-list li::before { content: '—'; position: absolute; left: 0; color: #444444; font-size: 12px; }
+    .modal-list li strong { color: var(--dark); font-weight: 700; }
+
+    .modal-showcase {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .modal-showcase-item {
+      display: block;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .modal-showcase-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.75) grayscale(20%);
+      transition: filter 0.3s ease;
+    }
+
+    .modal-showcase:hover .modal-showcase-item img { filter: brightness(0.3) grayscale(50%); }
+    .modal-showcase:hover .modal-showcase-item:hover img { filter: brightness(1) grayscale(0%); }
+
+    .modal-showcase-item .play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .modal-showcase-item:hover .play-btn { opacity: 1; }
+
+    .modal-showcase-item .play-btn span {
+      width: 38px;
+      height: 38px;
+      background: rgba(0, 0, 0, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: var(--dark);
+    }
+
+    /* ── EXTERNAL LINK ── */
+    .ext-link { transition: color 0.2s; }
+    .ext-link:hover { color: var(--accent-deep) !important; }
+
+    /* ── FADE ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-delay-1 { transition-delay: 0.1s; }
+    .fade-up-delay-2 { transition-delay: 0.2s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; height: 56px; }
+      nav ul { display: none; }
+      section { padding: 72px 24px; }
+      .hero { padding: 80px 24px 60px; min-height: auto; }
+      .hero-inner { flex-direction: column; gap: 40px; }
+      .hero-text { flex: 1; max-width: 100%; }
+      .hero-photo { order: 1; align-self: center; }
+      .metrics-inner { padding: 32px 24px; grid-template-columns: 1fr; }
+      .philosophy-grid { grid-template-columns: 1fr; gap: 2px; }
+      .timeline { padding-left: 70px; }
+      .timeline::before { left: 50px; }
+      .timeline-year { left: -70px; width: 40px; font-size: 13px; }
+      .timeline-item.timeline-active .timeline-year { font-size: 15px; }
+      .timeline-dot { left: -20px; }
+      .career-body { grid-template-columns: 1fr; gap: 8px; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .modal { padding: 32px 24px; }
+      .activity-grid { grid-template-columns: 1fr; }
+      .footer-contact { padding: 24px; gap: 20px; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LEFT SIDEBAR -->
+<div class="left-sidebar">
+  <a href="mailto:hojin315@naver.com" title="Email">
+    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+  </a>
+  <a href="https://www.instagram.com/crehoho._.u/" target="_blank" title="Instagram">
+    <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="var(--dark)" stroke="none"/></svg>
+  </a>
+  <span class="left-sidebar-icon" title="YouTube">
+    <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="4"/><polygon points="10,8.5 16,12 10,15.5" fill="var(--white)" stroke="none"/></svg>
+  </span>
+  <span class="left-sidebar-icon" title="Notion">
+    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="9" y1="8" x2="18" y2="8"/></svg>
+  </span>
+  <span class="sidebar-label">PORTFOLIO</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">HOJIN YOO</a>
+  <ul>
+    <li><a href="#philosophy">About</a></li>
+    <li><a href="#career">Career</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#activities">Activities</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <img class="hero-photo" src="https://hojinyu315.github.io/kream/profile.jpg" alt="유호진" onerror="this.style.display='none'">
+    <div class="hero-text">
+      <img class="hero-logo" src="logo_clean.png" alt="VLAST" onerror="this.style.display='none'">
+      <p class="hero-subtitle">Hojin Yoo · Content PD · IP·팬덤 콘텐츠</p>
+      <h1 class="hero-title">트렌드와 팬의 반응을 읽어 콘텐츠를 기획·구성하고,<br>채널 성과로 증명합니다</h1>
+      <div class="hero-divider"></div>
+      <ul class="hero-checks">
+        <li>숏폼·롱폼을 가리지 않고 IP 채널을 직접 운영하며 콘텐츠를 주도적으로 기획·제작</li>
+        <li>밈·트렌드를 분해해 IP 포맷으로 재조립한 콘텐츠로 435만 조회 달성</li>
+        <li>썸네일 A/B 테스트로 CTR 6.0%·구독자 12% 성장 — 팬 반응을 데이터로 검증하며 완성도를 높인 경험</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<div class="metrics" id="metrics">
+  <div class="metrics-inner">
+    <div class="metric-item">
+      <div class="metric-num">1,750만</div>
+      <div class="metric-label">단일 콘텐츠 최고 조회수</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-num">CTR 6.0%</div>
+      <div class="metric-label">썸네일 A/B 테스트로 개선<br>같은 기간 구독자 약 12% 성장</div>
+    </div>
+    <div class="metric-item">
+      <div class="metric-num">2배</div>
+      <div class="metric-label">극장판 예고편 평균 조회수 상승<br>(6.3만 → 12만)</div>
+    </div>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="section-inner">
+    <p class="section-label">About</p>
+    <h2 class="section-title">PHILOSOPHY</h2>
+    <p class="philosophy-headline">문제를 정의하고, 콘텐츠로 풀고, 숫자로 증명합니다.</p>
+    <div class="philosophy-grid">
+      <div class="philosophy-card">
+        <p class="philosophy-quote">콘텐츠는 영상 편집이 아니라 팬의 공감과<br>반응을 유도하는 구조 설계다</p>
+        <p class="philosophy-body">트렌드를 단순히 따르는 게 아니라 콘텐츠 포맷으로 구조화합니다. 밈·패러디를 분해해 IP에 맞는 형식으로 재조립하고, 소비→재방문→팬 유입 흐름을 처음부터 설계합니다.</p>
+      </div>
+      <div class="philosophy-card">
+        <p class="philosophy-quote">썸네일은 시각 장식이 아니라<br>상황 설계다</p>
+        <p class="philosophy-body">씬 캡처에서 감정·반전 중심 구성으로 전환해 CTR을 개선한 것처럼, 데이터를 기준으로 가설을 세우고 A/B 테스트로 검증합니다. 직관은 출발점이고 숫자가 결론입니다.</p>
+      </div>
+      <div class="philosophy-card">
+        <p class="philosophy-quote">한 번 통한 구조는<br>반복 가능한 포맷으로 만든다</p>
+        <p class="philosophy-body">435만 조회수 콘텐츠가 나왔을 때 거기서 멈추지 않았습니다. 어떤 구조가 반응을 만들었는지 분해하고, 다음 콘텐츠에 재적용할 수 있는 형태로 만드는 것까지가 기획입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER -->
+<section id="career">
+  <div class="section-inner">
+    <p class="section-label">Experience</p>
+    <h2 class="section-title">CAREER</h2>
+    <div class="timeline">
+
+      <div class="timeline-item timeline-active">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="career-period">2025.08 — 2026.03</div>
+        <div class="career-body">
+          <div class="career-company">브레드이발소 · 체리툰</div>
+          <div>
+            <div class="career-role">PD</div>
+            <ul class="career-bullets">
+              <li>극장판 3기 예고편 기획·편집 — 흥미 포인트 중심으로 메시지 구조를 설계해 평균 조회수 <strong>6.3만 → 12만 (2배)</strong></li>
+              <li>체리툰 IP 기반 바이럴 숏폼 기획·제작 — <strong>4개월간 300만+ 조회수 6건</strong></li>
+            </ul>
+            <div class="career-tags">
+              <span class="tag">IP 기반 콘텐츠</span>
+              <span class="tag">브랜드 프로모션</span>
+              <span class="tag">숏폼·롱폼</span>
+              <span class="tag">채널 성과</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-dot"></div>
+        <div class="career-period">2024.07 — 2026.03</div>
+        <div class="career-body">
+          <div class="career-company">브레드이발소</div>
+          <div>
+            <div class="career-role">콘텐츠 기획·제작 담당</div>
+            <ul class="career-bullets">
+              <li>공식 유튜브·인스타그램 채널 운영 및 채널별 콘텐츠 포맷 기획·제작 — 단일 콘텐츠 최고 조회수 <strong>1,750만</strong></li>
+              <li>밈·트렌드를 분해해 IP 포맷으로 재조립한 쇼츠 — 트렌드 쇼츠 <strong>435만</strong>, AI 릴스 <strong>274만</strong></li>
+              <li>유튜브 썸네일 A/B 테스트 — CTR <strong>5.7% → 6.0%</strong>, 같은 기간 구독자 약 <strong>12% 성장</strong></li>
+              <li>새 포맷이 필요할 땐 AI 생성 도구를 익혀 콘텐츠에 적용</li>
+            </ul>
+            <div class="career-tags">
+              <span class="tag">채널 운영</span>
+              <span class="tag">콘텐츠 포맷 기획·제작</span>
+              <span class="tag">트렌드·밈</span>
+              <span class="tag">팬 유입</span>
+              <span class="tag">데이터 A/B 테스트</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-dot"></div>
+        <div class="career-period">2021.05 — 2021.11</div>
+        <div class="career-body">
+          <div class="career-company">CJ ENM 애니메이션부</div>
+          <div>
+            <div class="career-role">파견</div>
+            <ul class="career-bullets">
+              <li>Tooniversus 유튜브 채널 썸네일 기획·디자인 — 감정·궁금증 유발 구성으로 클릭 최적화</li>
+              <li>캐릭터 IP 기반 소셜 콘텐츠 기획·제작</li>
+              <li>Premiere Pro · After Effects · Photoshop 활용 편집·디자인 실무</li>
+            </ul>
+            <div class="career-tags">
+              <span class="tag">IP 콘텐츠 기획</span>
+              <span class="tag">Premiere Pro</span>
+              <span class="tag">Photoshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">PROJECTS</h2>
+
+    <!-- 브레드이발소 -->
+    <div class="project-group">
+      <div class="project-releases-header">
+        <span class="project-releases-title">브레드이발소 | 2024.07 – 2026.03</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-card" onclick="openModal('modal-format')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/naverwebtoon/images/thumb-format.jpg" alt="쇼츠 포맷" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">브레드이발소 IP 바이럴 포맷 개선·기획</div>
+              <div class="project-card-period">2024.07 — 2025.07</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('modal-movie3')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/naverwebtoon/images/thumb-movie3.jpg" alt="극장판 3기" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">극장판 3기 브랜드 프로모션 영상 기획·편집</div>
+              <div class="project-card-period">2025.08 — 2025.10</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('modal-thumbnail')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/naverwebtoon/images/thumb-thumbnail.jpg" alt="썸네일 CTR" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">유튜브 썸네일 기획·CTR 개선</div>
+              <div class="project-card-period">2024.07 — 2025.02</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('modal-shorts')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-shorts.jpg" alt="오리지널 쇼츠" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">브레드이발소 오리지널 쇼츠 기획·운영</div>
+              <div class="project-card-period">2025.07 — 2026.03</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="project-card" onclick="openModal('modal-movie2')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-movie2.jpg" alt="극장판 2기" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">극장판 2기 홍보 콘텐츠 기획·제작</div>
+              <div class="project-card-period">2024.07 — 2024.10</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 체리툰 -->
+    <div class="project-group">
+      <div class="project-releases-header">
+        <span class="project-releases-title">체리툰 | 2025.09 – 2026.03</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-card" onclick="openModal('modal-cheritoon')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/naverwebtoon/images/thumb-cheritoon.jpg" alt="체리툰" style="object-position:50% 30%;" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">체리툰 오리지널 숏폼 기획·제작</div>
+              <div class="project-card-period">2025.09 — 2026.03</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Crehoho -->
+    <div class="project-group">
+      <div class="project-releases-header">
+        <span class="project-releases-title">Crehoho | 2023.05 – 현재</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-card" onclick="openModal('modal-crehoho')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-collage.jpg" alt="Crehoho" style="object-position:50% 75%;" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">Crehoho — 서사 이미지 기획·영상 제작</div>
+              <div class="project-card-period">2023.05 — 현재</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CJ ENM -->
+    <div class="project-group">
+      <div class="project-releases-header">
+        <span class="project-releases-title">CJ ENM | 2021.05 – 2021.11</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-card" onclick="openModal('modal-cjenm')">
+          <div class="card-thumb-wrap">
+            <img class="project-card-thumb" src="https://hojinyu315.github.io/vyoova/images/thumb-cjenm.jpg" alt="CJ ENM" onerror="this.style.background='#f4f4f4'">
+          </div>
+          <div class="project-card-body">
+            <div class="card-body-text">
+              <div class="project-card-title">CJ ENM Tooniversus IP 콘텐츠 기획·운영</div>
+              <div class="project-card-period">2021.05 — 2021.11</div>
+            </div>
+            <button class="card-heart" onclick="event.stopPropagation()">
+              <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="section-inner">
+    <p class="section-label">외부활동</p>
+    <h2 class="section-title">ACTIVITIES</h2>
+    <div class="activity-grid">
+
+      <div class="activity-card">
+        <div class="activity-period">2022.02 — 2022.08</div>
+        <div class="activity-name">KT Y 퓨쳐리스트</div>
+        <ul class="activity-bullets">
+          <li>20대 타겟 KT Y 브랜드 마케팅 아이디어 기획</li>
+          <li>콘텐츠 제작 및 디자인 실행</li>
+        </ul>
+        <span class="activity-award">우수상 (팀 3위)</span>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-period">2020.02 — 2020.12</div>
+        <div class="activity-name">SKT T 프렌즈</div>
+        <ul class="activity-bullets">
+          <li>OTT Wavve 홍보 전략 기획</li>
+          <li>PT 자료 및 콘텐츠 디자인 제작</li>
+        </ul>
+        <span class="activity-award">최우수상</span>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-period">2020.07 — 2020.12</div>
+        <div class="activity-name">한국수자원공사</div>
+        <ul class="activity-bullets">
+          <li>월별 미션 기반 홍보 영상 기획·제작</li>
+          <li>수자원공사 서비스 홍보 콘텐츠 운영</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="footer-contact" href="mailto:hojin315@naver.com">
+    <div class="footer-name">HOJIN YOO</div>
+    <div class="footer-divider"></div>
+    <div class="footer-cta">
+      <span class="footer-cta-label">Contact · 연락 주시면 감사하겠습니다</span>
+      <span class="footer-email">hojin315@naver.com →</span>
+    </div>
+  </a>
+</footer>
+
+<!-- ── MODALS ── -->
+
+<div id="modal-format" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-format')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-format')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">브레드이발소 IP 바이럴 포맷 전환 — 트렌드 반영 콘텐츠 포맷 설계</div>
+    <div class="modal-period">2024.07 – 2025.07</div>
+    <div class="modal-summary">6~7년 전 에피소드를 단순 컷편집하던 방식을 탈피해 트렌드를 반영한 새 콘텐츠 포맷으로 전환.<br>기존 자산의 한계는 AI 이미지·영상 생성 파이프라인을 직접 설계해 돌파</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획·프롬프트 설계·편집 전 과정 100% 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 기존 자산의 한계를 돌파하는 새 포맷 구축 + 조회수·참여율 향상</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 편집 숏폼은 6~7년 전 에피소드 장면을 단순히 잘라 올리는 방식 — 최신 트렌드와 거리가 생기며 몰입도 저하</li>
+      <li>에피소드 내 장면만으로는 트렌드를 반영한 새 컨셉 구현 불가 — 콘텐츠 형식 자체를 바꿔야 하는 상황</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li><strong>툴 선택·검증:</strong> 레퍼런스 기반 편집과 캐릭터 일관성에 강한 Gemini를 메인으로 사용. 단일 모델에 의존하지 않고 Gemini로 레퍼런스를 만든 뒤 LMArena에서 복수 모델 결과를 나란히 비교해 원본에 가장 가까운 출력을 선택</li>
+      <li><strong>이중 제약 해결:</strong> 흑백요리사·진격의 거인 등 외부 IP 패러디 시 '우리 캐릭터'와 '패러디 대상'이 동시에 인식돼야 하는 충돌을, 패러디 컨셉을 반영한 레퍼런스를 먼저 만들어 이후 모든 생성에 이미지로 함께 입력해 두 조건을 고정</li>
+      <li><strong>규칙·템플릿화:</strong> 즉흥 프롬프트 수정과 후보정 의존을 병목으로 보고, 레퍼런스를 역할별(캐릭터·배경·표정·헤어·라이팅)로 나누고 충돌 시 우선순위까지 명시한 프롬프트 템플릿 설계. 손가락 뭉개짐·재질 변형 같은 반복 오류는 네거티브 프롬프트로 차단</li>
+      <li><strong>자산화:</strong> 템플릿 적용 후 후보정 없이 쓰거나 미세 수정만으로 완료 — 누가 작업해도 비슷한 품질이 나와 한 번의 시행착오를 팀이 반복해 쓰는 자산으로 전환</li>
+      <li><strong>영상화:</strong> Kling으로 이미지를 영상으로 변환해 숏폼에 삽입, 트렌드를 입히는 새 제작 방식으로 포맷화</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>이탈리안 브레인롯 밈을 패러디한 '치즈가 그리는대로!' <strong>조회수 274만·좋아요 11.9만 달성</strong></li>
+      <li>평균 전환율 약 0.05% 유지 — 조회수 규모에 비례한 유입 성과 확인</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>AI 이미지 결과물의 품질은 프롬프트 텍스트보다 입력 레퍼런스 이미지의 품질에 더 크게 좌우된다는 걸 파악</li>
+      <li>AI가 스스로 판단해야 할 선택지가 생기는 순간 결과는 예측 불가능해짐<br>빈칸을 최소화할수록 원하는 결과를 안정적으로 재현 가능</li>
+    </ul>
+    <div class="modal-section-title">Process</div>
+    <div class="modal-showcase" style="grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 200px 160px;">
+      <a class="modal-showcase-item" style="grid-column:1; grid-row:1; aspect-ratio:unset; height:200px;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20원본.jpg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20원본.jpg" alt="원본 캐릭터" style="width:100%; height:100%; object-fit:cover; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">원본</span></a>
+      <a class="modal-showcase-item" style="grid-column:2; grid-row:1; aspect-ratio:unset; height:200px;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20의상%20수정.jpeg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20의상%20수정.jpeg" alt="AI 의상 생성" style="width:100%; height:100%; object-fit:cover; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">Gemini 수정</span></a>
+      <a class="modal-showcase-item" style="grid-column:1/3; grid-row:2; aspect-ratio:unset; height:160px;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20이미지.jpeg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20이미지.jpeg" alt="AI 씬 생성" style="width:100%; height:100%; object-fit:cover; object-position:center 65%; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">Gemini 수정</span></a>
+      <a class="modal-showcase-item" style="grid-column:3; grid-row:1/3; aspect-ratio:unset; height:364px; display:block;" href="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20릴스2.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마카롱%20릴스2.png" alt="최종 릴스" style="width:100%; height:100%; object-fit:cover; object-position:center 32%; display:block;"><span style="position:absolute; bottom:8px; left:8px; background:rgba(0,0,0,0.6); color:#fff; font-size:10px; font-weight:600; padding:3px 8px; border-radius:4px; letter-spacing:0.3px;">최종 영상</span></a>
+    </div>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJlhVdpvVAf/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/reel4_치즈그리는대로.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DJYpe5lvxfP/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/reel6_진격의빵스타.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DRjUqWUE8Js/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/빵정민.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DSZaloqE53V/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/빵강록.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DKgvoySvvdh/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/빵기훈.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/reel/DThhrkEEhde/" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/쇼미더머랭.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-movie3" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-movie3')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-movie3')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">극장판 3기 브랜드 프로모션 영상(런칭·티저·메인) 기획·제작</div>
+    <div class="modal-period">2025.08 – 2025.10</div>
+    <div class="modal-summary">브레드이발소 극장판 3기 개봉에 맞춰 런칭·티저·메인 예고편을 포함한 홍보 영상 전반을 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 런칭·메인 예고편 영상 편집 및 쇼츠 콘텐츠 제작 수행</li>
+      <li><strong>타겟:</strong> 1020세대 및 자녀를 둔 가족 단위 관객</li>
+      <li><strong>목적:</strong> 극장 개봉 인지도 확산 및 관람 유도</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 극장판 대비 더 높은 관객 유입이 필요했으나 팬층 외 신규 관객을 끌어들일 흥미 요소가 부족</li>
+      <li>굿즈·이벤트 정보 전달이 단발성에 그쳐 관람 전 기대감을 지속적으로 형성할 콘텐츠가 부족</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li><strong>편집 구조 설계:</strong> 예고편의 핵심 흥미 요소를 앞단에 배치하고, 본편·극장판 장면에서 반응이 좋을 구간을 잘라 릴스·쇼츠 문법에 맞게 재편집</li>
+      <li><strong>메시지 일관성:</strong> 런칭·티저·메인으로 이어지는 홍보 흐름에서 톤과 메시지를 통일해 관람 전 기대감을 단계적으로 형성</li>
+      <li><strong>AI 보조 활용:</strong> 기존 에피소드 캡처로 만들 수 없는 장면은 AI 생성으로 보완하되, 캐릭터 일관성이 흔들리지 않게 레퍼런스를 충분히 입력하고 편집으로 마무리</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>런칭·티저·메인 예고편 평균 조회수 <strong>6.3만 → 12만 (약 2배) 상승</strong></li>
+      <li>본편·극장판 장면을 흥미 포인트 중심으로 재편집한 홍보 숏폼 다수 제작 — <strong>최고 조회수 548만</strong></li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>극장판 홍보용 숏폼 콘텐츠 및 썸네일 제작</li>
+      <li>예고편 핵심 흥미 요소 분석해 편집 포인트와 메시지 구조 설계</li>
+      <li>주차별 홍보 영상에 AI 활용 캐릭터 굿즈 장면 재구성·제작</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>관객의 흥미를 유도하는 지점을 중심으로 구성하고 영상의 흐름을 유지하는 편집 구조의 중요성을 이해</li>
+      <li>장면을 AI로 보완할 때는 프롬프트보다 입력 레퍼런스의 품질과 빈칸 최소화가 결과를 좌우한다는 것을 확인</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/EOqr0gtRJx4" target="_blank"><img src="https://img.youtube.com/vi/EOqr0gtRJx4/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/9WO3pJ4_Tyk" target="_blank"><img src="https://img.youtube.com/vi/9WO3pJ4_Tyk/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/iHAq8CqellE" target="_blank"><img src="https://img.youtube.com/vi/iHAq8CqellE/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=WdUixeb165s" target="_blank"><img src="https://img.youtube.com/vi/WdUixeb165s/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=1zZ4XBKH3no" target="_blank"><img src="https://img.youtube.com/vi/1zZ4XBKH3no/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=zf281ivYPIQ" target="_blank"><img src="https://img.youtube.com/vi/zf281ivYPIQ/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-thumbnail" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-thumbnail')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-thumbnail')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">유튜브 썸네일 기획·제작 및 클릭률 개선</div>
+    <div class="modal-period">2024.07 – 2025.02</div>
+    <div class="modal-summary">브레드이발소의 세계관과 트렌드를 시각적으로 재해석하여 유튜브 클릭률을 높이는 썸네일을 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 썸네일 기획 및 디자인 전 과정 100% 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 시청자의 흥미를 유도하고 CTR을 높이는 썸네일 기획·제작</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 썸네일은 반복적인 형식과 제한된 소재로 구성되어 클릭을 유도하는 요소가 부족</li>
+      <li>콘텐츠 노출은 유지되었지만 CTR, 조회수, 구독자 증가로 이어지지 않는 구조적 한계 존재</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li><strong>컨셉 전환:</strong> 단순 장면 캡처에서 벗어나, 시청자의 호기심·감정을 유도하는 반전 중심 + 시즌 이슈·트렌드를 반영한 썸네일로 기획해 시의성과 클릭 유도 요소를 동시에 강화</li>
+      <li><strong>AI 제작:</strong> 기존 에피소드 캡처로는 만들 수 없던 트렌드·감정 중심 이미지와 패러디 장면을, Gemini로 레퍼런스 생성 → LMArena에서 복수 모델 비교해 최적 출력 선택 → Photoshop 보정으로 이어지는 파이프라인으로 자유롭게 제작</li>
+      <li><strong>검증·최적화:</strong> YouTube Studio A/B 테스트로 썸네일별 CTR을 비교·검증하며 클릭 유도 구성을 데이터 기반으로 반복 개선</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>입사 전/후 4개월 비교 기준 CTR <strong>5.7% → 6.0%</strong> 상승</li>
+      <li>예상 수익 <strong>$8,500 이상</strong> 증가</li>
+      <li>구독자 증가율 약 <strong>12%</strong> 향상</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>이벤트·트렌드 이슈 기반 썸네일 기획 — 캐릭터 중심 구조 → 클릭 유도형으로 전환</li>
+      <li>YouTube Studio A/B 테스트를 활용해 썸네일별 CTR 및 시청 시간 성과 비교·검증</li>
+      <li>콘텐츠 업로드 일정 수립 및 운영 총괄</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>썸네일은 단순한 시각 요소가 아니라 사용자의 클릭을 유도하는 '상황 설계'라는 점을 학습</li>
+      <li>개인적인 흥미보다 대중이 공감할 수 있는 보편적 상황과 감정을 반영할 때 CTR과 반응이 더 높아진다는 인사이트 확인</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://youtu.be/E2lOltKIzb0" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/고죠_브레드.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/Hj5g5E3pvL8" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/마법4.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/_EQGgJIEh2o" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/붕어빵3.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/4RtP7dSKPw0" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/수능1.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/PhY0vqEZKCk" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/입맛2.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/QczJPAoTt3Q" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/승부욕2.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-shorts" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-shorts')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-shorts')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">브레드이발소 오리지널 쇼츠 콘텐츠 기획·운영</div>
+    <div class="modal-period">2025.07 – 2026.03</div>
+    <div class="modal-summary">브레드이발소의 인지도 확산과 팬 유입을 위해 트렌드를 반영한 오리지널 쇼츠 콘텐츠를 기획하고 운영</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획 및 여러 제작 부서와의 커뮤니케이션 필요 — 70% 기여</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 시청자의 흥미 유발 + 조회수 향상</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>극장판 홍보 시기와 맞물려 채널 콘텐츠가 홍보 중심으로 편중되며 기존 팬 대상 콘텐츠의 재미와 몰입도가 저하</li>
+      <li>오리지널 쇼츠로서의 재미를 유지하면서도 홍보 메시지를 자연스럽게 녹여야 하는 이중 과제 발생</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>극장판 홍보 흐름을 유지하면서도 개별 콘텐츠 자체의 재미와 완결성을 갖춘 오리지널 쇼츠 기획</li>
+      <li>캐릭터 성격 기반 상황극 포맷을 활용해 콘텐츠 소비 → 채널 재방문 → 구독으로 이어지는 유입 구조 설계</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>한 달 내 조회수 <strong>1,000만 이상</strong> 콘텐츠 2편 달성 — 오리지널 쇼츠 포맷의 확산 가능성 검증</li>
+      <li>시청자 참여율 <strong>69% → 72.8%</strong> 상승, 이탈률 감소</li>
+      <li>댓글 내 영화 관련 언급 증가 → 자연스러운 홍보 효과 확인</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>타겟(1020세대) 및 트렌드 분석 기반 밈/패러디 콘텐츠 기획</li>
+      <li>콘텐츠별 조회수·공유·팔로워 전환율 등 핵심 지표 분석 및 성과 관리</li>
+      <li>데이터 기반 인사이트를 다음 콘텐츠 기획에 반영 — 트렌드 변화 빠르게 적용</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>쇼츠는 단순 영상 편집이 아닌 타겟의 공감과 반응을 유도하는 구조 설계라는 점을 체득</li>
+      <li>홍보 메시지도 직접 전달하기보다 상황과 캐릭터 안에 자연스럽게 녹일 때 반응이 높아진다는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/yywAVG4YBnM" target="_blank"><img src="https://img.youtube.com/vi/yywAVG4YBnM/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/uDnjn-SSNNo" target="_blank"><img src="https://img.youtube.com/vi/uDnjn-SSNNo/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/yQ0hGiCyaxA" target="_blank"><img src="https://img.youtube.com/vi/yQ0hGiCyaxA/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/2DLL2MUl4Qg" target="_blank"><img src="https://img.youtube.com/vi/2DLL2MUl4Qg/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/FcIe1kFfTq0" target="_blank"><img src="https://img.youtube.com/vi/FcIe1kFfTq0/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/Moq8I1KmG2k" target="_blank"><img src="https://img.youtube.com/vi/Moq8I1KmG2k/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-movie2" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-movie2')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-movie2')">✕</button>
+    <div class="modal-tag">브레드이발소</div>
+    <div class="modal-title">극장판 2기 홍보 콘텐츠 기획·제작</div>
+    <div class="modal-period">2024.07 – 2024.10</div>
+    <div class="modal-summary">브레드이발소 극장판 개봉에 맞춰 시리즈 팬과 신규 관객 유입을 위한 홍보 콘텐츠를 기획·제작</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 런칭 및 메인 예고편 영상 편집, 쇼츠 콘텐츠 제작 참여</li>
+      <li><strong>타겟:</strong> 1020세대 및 자녀를 둔 가족 단위 관객</li>
+      <li><strong>목적:</strong> 극장 개봉 인지도 확산 및 관람 유도</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 극장판 대비 더 높은 관객 유입이 필요했으나 팬층 외 신규 관객을 끌어들일 흥미 요소가 부족</li>
+      <li>굿즈·이벤트 정보 전달이 단발성에 그쳐 관람 전 기대감을 지속적으로 형성할 콘텐츠가 부족</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>극장판 내 유쾌한 장면을 활용한 숏폼 콘텐츠를 기획·제작하고 주기적으로 발행하여 자연스러운 바이럴 유도</li>
+      <li>굿즈·이벤트 정보를 시각적으로 강조한 콘텐츠를 제작해 관람 동기를 강화하고 방문 유입으로 연결</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>1기 대비 관객 수 <strong>28.6% 증가 (+57,661명)</strong> 성과 달성에 기여</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>극장판 홍보용 숏폼 콘텐츠 및 썸네일 기획·제작</li>
+      <li>예고편 및 릴스 핵심 흥미 요소 분석해 편집 포인트와 메시지 구조 설계</li>
+      <li>주차별 관람 굿즈·이벤트 정보를 시각화한 콘텐츠 제작 및 발행</li>
+      <li>상영 시기(추석 연휴)에 맞춘 유튜브·인스타그램 콘텐츠 일정 기획 및 운영</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>콘텐츠는 '완성도'보다 적절한 타이밍과 핵심 포인트 전달이 더 중요하다는 점을 체감</li>
+      <li>성과는 개별 콘텐츠가 아니라 전략적인 배치와 반복 노출 구조에서 만들어진다는 인사이트 확보</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://youtu.be/xwRH3n6d_Xs" target="_blank"><img src="https://img.youtube.com/vi/xwRH3n6d_Xs/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/08cjU_We-1A" target="_blank"><img src="https://img.youtube.com/vi/08cjU_We-1A/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/_GvPyzSL_WY" target="_blank"><img src="https://img.youtube.com/vi/_GvPyzSL_WY/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://youtu.be/Z9yGEDQVlm4" target="_blank"><img src="https://img.youtube.com/vi/Z9yGEDQVlm4/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=uJ8YamOl1Ls" target="_blank"><img src="https://img.youtube.com/vi/uJ8YamOl1Ls/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=tQiCHqT8i_E" target="_blank"><img src="https://img.youtube.com/vi/tQiCHqT8i_E/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cheritoon" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-cheritoon')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-cheritoon')">✕</button>
+    <div class="modal-tag">체리툰</div>
+    <div class="modal-title">체리툰 오리지널 숏폼 콘텐츠 기획·제작</div>
+    <div class="modal-period">2025.09 – 2026.03</div>
+    <div class="modal-summary">트렌드 숏폼으로 개편된 체리툰 채널을 넘겨받아, 바뀌는 트렌드에 맞춰 콘텐츠를 갱신하며 조회수 300만+ 성과를 유지·발전시킨 숏폼 기획·운영</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획 및 여러 제작 부서와의 커뮤니케이션 필요 — 70% 기여</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 타겟의 관심을 유도하고 조회수를 확보할 수 있는 숏폼 콘텐츠 기획·제작</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>시즌 3 제작 지연으로 본편 신규 공급이 막힌 가운데, 트렌드 숏폼으로 막 개편된 채널을 넘겨받아 반응을 이어가야 하는 상황</li>
+      <li>캐릭터 IP의 인지도는 유지되고 있어 지속적인 노출과 팬 유입을 위한 대체 콘텐츠 전략이 필요</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>넘겨받은 숏폼 채널에서 매주 트렌드·밈·시의성을 반영해 콘텐츠를 꾸준히 갱신</li>
+      <li>캐릭터 성격 기반 상황극 포맷을 이어받아 트렌드 변화에 맞게 변주하며 반복 제작</li>
+      <li>콘텐츠 소비 → 채널 재방문 → 팬 유입으로 이어지는 흐름을 유지하며 성과 관리</li>
+    </ul>
+    <div class="modal-section-title">Performance</div>
+    <ul class="modal-list">
+      <li>넘겨받은 뒤 4개월간 조회수 <strong>300만+ 숏폼 6건</strong> 유지</li>
+      <li>시청자 평균 참여율 <strong>76.7% → 80.3%</strong> 상승</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>트렌드 및 타겟 분석 기반 콘텐츠 기획 방향 수립</li>
+      <li>조회수·참여율 등 핵심 지표 분석 및 개선 방향 도출</li>
+      <li>데이터 기반으로 콘텐츠를 반복 개선하며 채널 성과를 안정적으로 운영</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>숏폼 콘텐츠는 단순 편집이 아니라 타겟과 상황을 기반으로 설계되어야 한다는 점을 학습</li>
+      <li>포맷 구조에 따라 조회수와 유입 성과가 달라지며 콘텐츠 기획 단계에서 구조 설계가 핵심이라는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/xW2a31Hp7NU" target="_blank"><img src="https://img.youtube.com/vi/xW2a31Hp7NU/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/oCCEymTeZ30" target="_blank"><img src="https://img.youtube.com/vi/oCCEymTeZ30/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/oUYHEAERPb4" target="_blank"><img src="https://img.youtube.com/vi/oUYHEAERPb4/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/17EfNS_zj1E" target="_blank"><img src="https://img.youtube.com/vi/17EfNS_zj1E/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/Qdriop-D6wI" target="_blank"><img src="https://img.youtube.com/vi/Qdriop-D6wI/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/shorts/eFYV5kl4L2Q" target="_blank"><img src="https://img.youtube.com/vi/eFYV5kl4L2Q/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-crehoho" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-crehoho')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-crehoho')">✕</button>
+    <div class="modal-tag">Crehoho</div>
+    <div class="modal-title">Crehoho — 감정을 이미지 서사로 설계하는 개인 창작 채널</div>
+    <div class="modal-period">2023.05 – 현재</div>
+    <div class="modal-summary">감정과 서사를 이미지로 설계하는 개인 창작 채널.<br>2023년 전시 기획에서 시작해 AI 합성·영상화로 도구를 확장하며 몰입 경험을 지속 탐구 중</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 기획·이미지 합성·AI 활용·영상화 전 과정 직접 수행</li>
+      <li><strong>목적:</strong> 상업 IP 제약 없이 "어떻게 보는 사람을 몰입시킬 수 있는가"를 자유롭게 실험하는 공간</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li><strong>작업 방식:</strong> 감정과 상황을 "보이는 장면"으로 설계하고, 같은 장소·다른 시간대/감정,<br>한 장면에서 다음 장면으로 이어지는 연속 서사를 이미지로 기획·제작</li>
+      <li><strong>도구의 확장:</strong> 초기 콜라주·디지털 합성에서 AI 배경 확장·오브젝트 생성·의상교체로<br>구현 가능한 장면의 범위를 넓혔고, Kling으로 이미지를 영상화하며 몰입 구조 실험으로 이어짐</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>몰입은 "다음이 궁금한 구조"에서 옴 — 이미지 한 장에도 시간 흐름과 감정 변화를 설계 가능</li>
+      <li>AI는 머릿속 장면을 구체화하는 속도를 높이지만, 어떤 장면을 만들지는 결국 언어화 능력에서 출발함</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div style="display:flex; gap:8px; margin-top:16px;">
+      <div style="flex:0.755; display:flex; flex-direction:column; gap:8px;">
+        <a class="modal-showcase-item" style="aspect-ratio:595/842;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-poster1.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-poster1.png" alt="포스터1" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+        <a class="modal-showcase-item" style="aspect-ratio:595/842;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-poster2.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-poster2.png" alt="포스터2" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+      </div>
+      <div style="flex:1.245; display:flex; flex-direction:column; gap:8px;">
+        <a class="modal-showcase-item" style="aspect-ratio:1552/925;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-bg.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-bg.png" alt="배경" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+        <a class="modal-showcase-item" style="aspect-ratio:1878/1018;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-emotion.png" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-emotion.png" alt="감정 콜라주" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+        <a class="modal-showcase-item" style="aspect-ratio:1920/1080;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-exhibition.jpg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-exhibition.jpg" alt="가상전시" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top: 8px;">
+      <a class="modal-showcase-item" style="flex:1; aspect-ratio:1920/1080;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-largeart.jpg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-largeart.jpg" alt="대형아트" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+      <a class="modal-showcase-item" style="flex:1; aspect-ratio:4240/2385;" href="https://hojinyu315.github.io/naverwebtoon/images/crehoho-goods.jpg" target="_blank"><img src="https://hojinyu315.github.io/naverwebtoon/images/crehoho-goods.jpg" alt="굿즈" style="width:100%; height:100%; object-fit:cover; display:block;"></a>
+    </div>
+    <div style="margin-top: 16px;">
+      <a class="ext-link" href="https://www.instagram.com/crehoho._.u/" target="_blank" style="font-size: 18px; font-weight: 600; color: var(--dark); letter-spacing: 0.3px;">→ 현재 진행 중인 아트워크 보기 @crehoho._.u</a>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cjenm" class="modal-overlay" onclick="closeModalOnOverlay(event,'modal-cjenm')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-cjenm')">✕</button>
+    <div class="modal-tag">CJ ENM</div>
+    <div class="modal-title">투니버스 IP 기반 콘텐츠 기획·운영 (썸네일·SNS)</div>
+    <div class="modal-period">2021.05 – 2021.11</div>
+    <div class="modal-summary">CJ ENM 투니버스 IP를 활용해 클릭을 만드는 썸네일과 콘텐츠처럼 소비되는 SNS 콘텐츠를 함께 설계.<br>감정·궁금증 중심 썸네일과 트렌드 기반 캐릭터 콘텐츠를 결합해 유입부터 반응까지 이어지는 콘텐츠 구조를 구축</div>
+    <div class="modal-section-title">Why</div>
+    <ul class="modal-list">
+      <li><strong>기여도:</strong> 썸네일 및 SNS 콘텐츠 기획·제작 전 과정 직접 수행</li>
+      <li><strong>타겟:</strong> 1020세대</li>
+      <li><strong>목적:</strong> 클릭 → 소비 → 반응으로 이어지는 구조 설계 및 성과 개선</li>
+    </ul>
+    <div class="modal-section-title">Problem</div>
+    <ul class="modal-list">
+      <li>기존 콘텐츠는 썸네일 클릭 이후 소비와 반응으로 이어지지 않는 구조적 한계 존재</li>
+      <li>홍보성 콘텐츠는 광고 느낌이 강해 자연스럽게 소비되지 못하고 이탈로 이어지는 문제 발생</li>
+    </ul>
+    <div class="modal-section-title">Solution</div>
+    <ul class="modal-list">
+      <li>썸네일은 감정·궁금증 중심으로 클릭 유도, SNS 콘텐츠는 트렌드 기반 상황극으로 자연스러운 소비 유도</li>
+      <li>유입과 소비 각 단계에서 사용자 반응을 유도하는 구조로 개선</li>
+    </ul>
+    <div class="modal-section-title">Roles & Responsibilities</div>
+    <ul class="modal-list">
+      <li>감정·궁금증 중심 썸네일 기획으로 클릭 유도 개선</li>
+      <li>캐릭터 상황극 + 트렌드 반영 SNS 콘텐츠 제작으로 자연스러운 소비 유도</li>
+      <li>역할별 전략 분리를 통해 클릭과 반응을 각각 최적화</li>
+    </ul>
+    <div class="modal-section-title">Lessons Learned</div>
+    <ul class="modal-list">
+      <li>개인 취향보다 대중이 공감할 수 있는 상황·감정을 시각화하는 것이 중요함을 체감</li>
+      <li>콘텐츠는 적절한 타이밍과 포인트 설계, 반복 노출을 통해 성과로 이어진다는 인사이트 도출</li>
+    </ul>
+    <div class="modal-section-title">Contents</div>
+    <div class="modal-showcase">
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=gke95KRUs7M" target="_blank"><img src="https://img.youtube.com/vi/gke95KRUs7M/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=ARyvIJI8z1s" target="_blank"><img src="https://img.youtube.com/vi/ARyvIJI8z1s/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=Zfj72GyKyOg" target="_blank"><img src="https://img.youtube.com/vi/Zfj72GyKyOg/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.youtube.com/watch?v=bupqY1qrSHE" target="_blank"><img src="https://img.youtube.com/vi/bupqY1qrSHE/mqdefault.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/p/CP-Y3CeMR2q/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/뿌까_포스팅_1_최종.png" alt=""><div class="play-btn"><span>▶</span></div></a>
+      <a class="modal-showcase-item" href="https://www.instagram.com/p/CUwx3YRBOdu/" target="_blank"><img src="https://hojinyu315.github.io/vyoova/images/포스팅_5.jpg" alt=""><div class="play-btn"><span>▶</span></div></a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOnOverlay(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(el => {
+      el.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+const navLinks = document.querySelectorAll('nav ul a[href^="#"]');
+const sections = document.querySelectorAll('section[id], div[id]');
+const firstNavLink = document.querySelector('nav ul a[href="#philosophy"]');
+if (firstNavLink) firstNavLink.classList.add('active');
+const navMap = { hero: '#philosophy', metrics: '#philosophy' };
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const href = navMap[entry.target.id] || `#${entry.target.id}`;
+      const active = document.querySelector(`nav ul a[href="${href}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+sections.forEach(s => navObserver.observe(s));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    } else {
+      entry.target.classList.remove('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll(
+  '.hero-inner, .metric-item, .philosophy-headline, .philosophy-card, .timeline-item, .project-card, .activity-card'
+).forEach((el, i) => {
+  el.classList.add('fade-up');
+  if (i % 3 === 1) el.classList.add('fade-up-delay-1');
+  if (i % 3 === 2) el.classList.add('fade-up-delay-2');
+  observer.observe(el);
+});
+
+const sidebarItems = document.querySelectorAll('.left-sidebar a, .left-sidebar .left-sidebar-icon, .left-sidebar .sidebar-label');
+const darkSectionIds = ['metrics', 'career'];
+function updateSidebarColors() {
+  const darkRects = darkSectionIds.map(id => {
+    const el = document.getElementById(id);
+    return el ? el.getBoundingClientRect() : null;
+  }).filter(Boolean);
+  sidebarItems.forEach(item => {
+    const r = item.getBoundingClientRect();
+    const mid = r.top + r.height / 2;
+    const onDark = darkRects.some(dr => mid >= dr.top && mid <= dr.bottom);
+    item.classList.toggle('sidebar-item-light', onDark);
+  });
+}
+window.addEventListener('scroll', updateSidebarColors, { passive: true });
+updateSidebarColors();
+</script>
+</body>
+</html>
